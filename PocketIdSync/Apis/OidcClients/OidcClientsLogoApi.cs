@@ -8,7 +8,7 @@ sealed class OidcClientsLogoApi(PocketIdClient PocketId, string Id, LogoThemeMod
 {
     public async Task<ApiResult<byte[]>> GetAsync(CancellationToken ct)
     {
-        var request = new RestRequest("/admin/clients/{id}/logo")
+        var request = new RestRequest("/clients/{id}/logo")
             .AddUrlSegment("id", Id)
             .AddQueryParameter("light", Theme == LogoThemeMode.Light)
             ;

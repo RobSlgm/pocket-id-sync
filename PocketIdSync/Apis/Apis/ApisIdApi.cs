@@ -9,7 +9,7 @@ sealed class ApisIdApi(PocketIdClient PocketId, string Id)
 {
     public async Task<ApiResult<ApiResponseDto>> GetAsync(CancellationToken ct)
     {
-        var request = new RestRequest("/apis/{id}").AddUrlSegment("id", Id);
+        var request = new RestRequest("/admin/apis/{id}").AddUrlSegment("id", Id);
         var response = await PocketId.Api.ExecuteGetAsync<ApiResponseDto>(request, ct);
         if (response.IsSuccessful)
         {
@@ -24,7 +24,7 @@ sealed class ApisIdApi(PocketIdClient PocketId, string Id)
 
     public async Task<ApiResult<ApiResponseDto>> PutAsync(ApiUpdateDto data, CancellationToken ct)
     {
-        var request = new RestRequest("/apis/{id}").AddUrlSegment("id", Id).AddBody(data);
+        var request = new RestRequest("/admin/apis/{id}").AddUrlSegment("id", Id).AddBody(data);
         var response = await PocketId.Api.ExecutePutAsync<ApiResponseDto>(request, ct);
         if (response.IsSuccessful)
         {
@@ -35,7 +35,7 @@ sealed class ApisIdApi(PocketIdClient PocketId, string Id)
 
     public async Task<ApiResult<int>> DeleteAsync(CancellationToken ct)
     {
-        var request = new RestRequest("/apis/{id}").AddUrlSegment("id", Id);
+        var request = new RestRequest("/admin/apis/{id}").AddUrlSegment("id", Id);
         var response = await PocketId.Api.ExecuteDeleteAsync(request, ct);
         if (response.IsSuccessful)
         {
@@ -47,7 +47,7 @@ sealed class ApisIdApi(PocketIdClient PocketId, string Id)
     public async Task<ApiResult<ApiResponseDto>> UpdatePermissions(ApiPermissionInputDto[] data, CancellationToken ct)
     {
         var body = new ApiPermissionsUpdateDto { Permissions = [.. data], };
-        var request = new RestRequest("/apis/{id}/permissions").AddUrlSegment("id", Id).AddBody(body);
+        var request = new RestRequest("/admin/apis/{id}/permissions").AddUrlSegment("id", Id).AddBody(body);
         var response = await PocketId.Api.ExecutePutAsync<ApiResponseDto>(request, ct);
         if (response.IsSuccessful)
         {

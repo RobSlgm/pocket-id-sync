@@ -8,10 +8,13 @@ namespace PocketIdSync.ModelSpecs;
 sealed partial class OidcClientSpec
 {
     public string? Id { get; set; }
+
+    public string? ClientType { get; set; }
+
     public string? Name { get; set; }
 
     [CustomEquality(typeof(StringEmptyEqualityComparer))]
-    public string? Description { get; set; }
+    public string? Notes { get; set; }
 
     [UnorderedEquality(System.StringComparison.OrdinalIgnoreCase)]
     public string[] CallbackURLs { get; set; } = [];
@@ -19,9 +22,13 @@ sealed partial class OidcClientSpec
     [UnorderedEquality(System.StringComparison.OrdinalIgnoreCase)]
     public string[] LogoutCallbackURLs { get; set; } = [];
 
+    public string? BackchannelLogoutURL { get; set; }
+
     public string? LaunchURL { get; set; }
 
     public bool? IsPublic { get; set; }
+
+    public string? ClaimMappingPolicyId { get; set; }
 
     public bool? PkceEnabled { get; set; }
 
@@ -31,7 +38,13 @@ sealed partial class OidcClientSpec
 
     public bool? RequiresPushedAuthorizationRequests { get; set; }
 
+    public string? TokenSigningAlg { get; set; }
+
     public bool? SkipConsent { get; set; }
+
+    public bool? DeviceCodeEnabled { get; set; }
+
+    public bool? Disabled { get; set; }
 
     public OidcClientCredentialsDto? Credentials { get; set; }
 

@@ -8,7 +8,6 @@
             "args": [
                 "build",
                 "${workspaceFolder}/PocketIdSync/PocketIdSync.csproj",
-                "-tl",
                 "/property:GenerateFullPaths=true",
                 "/consoleloggerparameters:NoSummary"
             ],

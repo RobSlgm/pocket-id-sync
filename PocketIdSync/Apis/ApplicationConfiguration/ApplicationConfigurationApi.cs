@@ -10,7 +10,7 @@ sealed class ApplicationConfigurationApi(PocketIdClient pocketId)
 
     public async Task<ApiResult<AppConfigVariableDto[]>> ListAllAsync(CancellationToken ct)
     {
-        var request = new RestRequest("/application-configuration/all");
+        var request = new RestRequest("/admin/application-configuration");
         var response = await pocketId.Api.ExecuteGetAsync<AppConfigVariableDto[]>(request, ct);
         if (response.IsSuccessful)
         {

@@ -21,6 +21,7 @@ namespace PocketIdSync.Models;
 [JsonSerializable(typeof(OidcClientWithAllowedGroupsDto))]
 [JsonSerializable(typeof(OidcClientCompleteDto))]
 [JsonSerializable(typeof(ClientApiAccessDto))]
+[JsonSerializable(typeof(ClientApiAccessDto[]))]
 [JsonSerializable(typeof(ClientApiAccessUpdateDto))]
 [JsonSerializable(typeof(UserDto))]
 [JsonSerializable(typeof(UserGroupDto))]

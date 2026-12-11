@@ -48,11 +48,13 @@ sealed class GetCommand(IHttpClientFactory HttpClientFactory) : AuthorizationCom
                 AnsiConsole.MarkupLine($"[red]✗ Failed to read {imgType} image[/]");
                 return ExitCode.BadRequest;
             }
-            AnsiConsole.MarkupLine($"[Green]✓ Image for {imgType} read. (Type: {image.MimeType}, Size: {image.ContentLength} bytes)[/]");
             if (image.Data is null || image.Data.Length == 0)
             {
-                return ExitCode.BadRequest;
+                AnsiConsole.MarkupLine($"[red]✓ Image for {imgType} failed to read.[/]");
+                continue;
+                // return ExitCode.BadRequest;
             }
+            AnsiConsole.MarkupLine($"[Green]✓ Image for {imgType} read. (Type: {image.MimeType}, Size: {image.ContentLength} bytes)[/]");
             try
             {
                 var extension = MimeTypeUtil.FromMimeType(image.MimeType);

@@ -12,7 +12,7 @@ sealed class OidcClientsIdApi(PocketIdClient PocketId, string Id)
 
     public async Task<ApiResult<OidcClientCompleteDto>> GetAsync(CancellationToken ct)
     {
-        var request = new RestRequest("/oidc/clients/{id}").AddUrlSegment("id", Id);
+        var request = new RestRequest("/admin/clients/{id}").AddUrlSegment("id", Id);
         var response = await PocketId.Api.ExecuteGetAsync<OidcClientCompleteDto>(request, ct);
         if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
         {
@@ -27,7 +27,7 @@ sealed class OidcClientsIdApi(PocketIdClient PocketId, string Id)
 
     public async Task<ApiResult<OidcClientCompleteDto>> PutAsync(OidcClientUpdateDto data, CancellationToken ct)
     {
-        var request = new RestRequest("/oidc/clients/{id}").AddUrlSegment("id", Id).AddBody(data);
+        var request = new RestRequest("/admin/clients/{id}").AddUrlSegment("id", Id).AddBody(data);
         var response = await PocketId.Api.ExecutePutAsync<OidcClientCompleteDto>(request, ct);
         if (response.IsSuccessful)
         {
@@ -38,7 +38,7 @@ sealed class OidcClientsIdApi(PocketIdClient PocketId, string Id)
 
     public async Task<ApiResult<int>> DeleteAsync(CancellationToken ct)
     {
-        var request = new RestRequest("/oidc/clients/{id}").AddUrlSegment("id", Id);
+        var request = new RestRequest("/admin/clients/{id}").AddUrlSegment("id", Id);
         var response = await PocketId.Api.ExecuteDeleteAsync(request, ct);
         if (response.IsSuccessful)
         {
@@ -50,7 +50,7 @@ sealed class OidcClientsIdApi(PocketIdClient PocketId, string Id)
     public async Task<ApiResult<OidcClientCompleteDto>> PutAllowedUserGroupsAsync(UserGroupMinimalDto[] data, CancellationToken ct)
     {
         var body = new UpdateAllowedUserGroupsDto { UserGroupIds = data.Select(g => g.Id).ToArray()! };
-        var request = new RestRequest("/oidc/clients/{id}/allowed-user-groups").AddUrlSegment("id", Id).AddBody(body);
+        var request = new RestRequest("/admin/clients/{id}/allowed-user-groups").AddUrlSegment("id", Id).AddBody(body);
         var response = await PocketId.Api.ExecutePutAsync<OidcClientCompleteDto>(request, ct);
         if (response.IsSuccessful)
         {
@@ -61,7 +61,7 @@ sealed class OidcClientsIdApi(PocketIdClient PocketId, string Id)
 
     public async Task<ApiResult<SecretDto>> SetSecretAsync(CancellationToken ct)
     {
-        var request = new RestRequest("/oidc/clients/{id}/secret").AddUrlSegment("id", Id);
+        var request = new RestRequest("/admin/clients/{id}/secret").AddUrlSegment("id", Id);
         var response = await PocketId.Api.ExecutePostAsync<SecretDto>(request, ct);
         if (response.IsSuccessful)
         {
@@ -72,18 +72,19 @@ sealed class OidcClientsIdApi(PocketIdClient PocketId, string Id)
 
     public async Task<ApiResult<ClientApiAccessDto>> GetClientAccess(CancellationToken ct)
     {
-        var request = new RestRequest("/api-access/{id}").AddUrlSegment("id", Id);
-        var response = await PocketId.Api.ExecuteGetAsync<ClientApiAccessDto>(request, ct);
+        var request = new RestRequest("/admin/api-access/{id}/apis").AddUrlSegment("id", Id);
+        var response = await PocketId.Api.ExecuteGetAsync<ClientApiAccessDto[]>(request, ct);
         if (response.IsSuccessful)
         {
-            return response.Ok(response.Data);
+            // TODO: Check return value, is now an array
+            return response.Ok(response.Data is null || response.Data.Length == 0 ? null : response.Data[0]);
         }
         return response.Nok<ClientApiAccessDto>();
     }
 
     public async Task<ApiResult<ClientApiAccessDto>> UpdateClientAccess(ClientApiAccessUpdateDto body, CancellationToken ct)
     {
-        var request = new RestRequest("/api-access/{id}").AddUrlSegment("id", Id).AddBody(body);
+        var request = new RestRequest("/admin/apis/{id}/").AddUrlSegment("id", Id).AddBody(body);
         var response = await PocketId.Api.ExecutePutAsync<ClientApiAccessDto>(request, ct);
         if (response.IsSuccessful)
         {

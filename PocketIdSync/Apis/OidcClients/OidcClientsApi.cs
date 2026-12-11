@@ -11,7 +11,7 @@ sealed class OidcClientsApi(PocketIdClient pocketId)
 
     public async Task<ApiResult<OidcClientWithAllowedGroupsCountDto[]>> ListAsync(CancellationToken ct)
     {
-        var request = new RestRequest("/oidc/clients").AddQueryParameter("sort[column]", "name");
+        var request = new RestRequest("/admin/clients").AddQueryParameter("sort[column]", "name");
         var response = await pocketId.Api.ExecuteGetAsync<Paginated<OidcClientWithAllowedGroupsCountDto>>(request, ct);
         if (response.IsSuccessful)
         {
@@ -22,7 +22,7 @@ sealed class OidcClientsApi(PocketIdClient pocketId)
 
     public async Task<ApiResult<OidcClientCompleteDto>> PostAsync(OidcClientCreateDto data, CancellationToken ct)
     {
-        var request = new RestRequest("/oidc/clients").AddBody(data);
+        var request = new RestRequest("/admin/clients").AddBody(data);
         var response = await pocketId.Api.ExecutePostAsync<OidcClientCompleteDto>(request, ct);
         if (response.IsSuccessful)
         {

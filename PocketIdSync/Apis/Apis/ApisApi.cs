@@ -11,7 +11,7 @@ sealed class ApisApi(PocketIdClient pocketId)
 
     public async Task<ApiResult<ApiResponseDto[]>> ListAsync(string? searchQuery = null, CancellationToken ct = default)
     {
-        var request = new RestRequest("/apis").AddQueryParameter("sort[column]", "name");
+        var request = new RestRequest("/admin/apis").AddQueryParameter("sort[column]", "name");
         if (!string.IsNullOrWhiteSpace(searchQuery))
         {
             request.AddQueryParameter("search", searchQuery);
@@ -26,7 +26,7 @@ sealed class ApisApi(PocketIdClient pocketId)
 
     public async Task<ApiResult<ApiResponseDto>> PostAsync(ApiCreateDto data, CancellationToken ct)
     {
-        var request = new RestRequest("/apis").AddBody(data);
+        var request = new RestRequest("/admin/apis").AddBody(data);
         var response = await pocketId.Api.ExecutePostAsync<ApiResponseDto>(request, ct);
         if (response.IsSuccessful && response.Data is not null)
         {

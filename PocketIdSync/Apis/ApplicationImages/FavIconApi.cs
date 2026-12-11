@@ -6,8 +6,6 @@ namespace PocketIdSync.Apis.ApplicationImages;
 
 sealed class FavIconApi(PocketIdClient PocketId) : ApplicationImagesBase
 {
-    static readonly string Uri = "/application-images/favicon";
-
-    public async Task<ApiResult<byte[]>> GetAsync(CancellationToken ct) => await GetAsync(PocketId, Uri, ct);
-    public async Task<ApiResult<int>> PutAsync(ConfigStoreFile data, CancellationToken ct) => await PutAsync(PocketId, Uri, data, ct);
+    public async Task<ApiResult<byte[]>> GetAsync(CancellationToken ct) => await GetAsync(PocketId, "/application-assets/favicon", ct);
+    public async Task<ApiResult<int>> PutAsync(ConfigStoreFile data, CancellationToken ct) => await PutAsync(PocketId, "/admin/application-assets/favicon", data, ct);
 }

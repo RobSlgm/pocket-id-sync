@@ -8,7 +8,7 @@ sealed class OidcClientsLogoApi(PocketIdClient PocketId, string Id, LogoThemeMod
 {
     public async Task<ApiResult<byte[]>> GetAsync(CancellationToken ct)
     {
-        var request = new RestRequest("/oidc/clients/{id}/logo")
+        var request = new RestRequest("/admin/clients/{id}/logo")
             .AddUrlSegment("id", Id)
             .AddQueryParameter("light", Theme == LogoThemeMode.Light)
             ;
@@ -22,7 +22,7 @@ sealed class OidcClientsLogoApi(PocketIdClient PocketId, string Id, LogoThemeMod
 
     public async Task<ApiResult<int>> AmendAsync(byte[] content, string filename, string mimetype, CancellationToken ct)
     {
-        var request = new RestRequest("/oidc/clients/{id}/logo")
+        var request = new RestRequest("/admin/clients/{id}/logo")
             .AddUrlSegment("id", Id)
             .AddQueryParameter("light", Theme == LogoThemeMode.Light)
             .AddFile("file", content, filename, mimetype)
@@ -38,7 +38,7 @@ sealed class OidcClientsLogoApi(PocketIdClient PocketId, string Id, LogoThemeMod
 
     public async Task<ApiResult<int>> DeleteAsync(CancellationToken ct)
     {
-        var request = new RestRequest("/oidc/clients/{id}/logo")
+        var request = new RestRequest("/admin/clients/{id}/logo")
             .AddUrlSegment("id", Id)
             .AddQueryParameter("light", Theme == LogoThemeMode.Light)
             ;

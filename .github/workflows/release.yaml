@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.meta.outputs.SemVer }}
-      isPrerelease: ${{ contains(steps.meta.outputs.PreReleaseLabelWithDash, '-') }}
+      isPrerelease: ${{ contains(steps.meta.outputs.PreReleaseLabelNameWithDash, '-') }}
     strategy:
       matrix:
         rid:
@@ -38,11 +38,11 @@ jobs:
           dotnet-version: ${{ env.DOTNET_VERSION }}
 
       - name: Install GitVersion
-        uses: gittools/actions/gitversion/setup@v4.7.0
+        uses: gittools/actions/gitversion/setup@v5.0.0
 
       - name: Determine Version
         id: meta
-        uses: gittools/actions/gitversion/execute@v4.7.0
+        uses: gittools/actions/gitversion/execute@v5.0.0
 
       - name: Publish
         run: |

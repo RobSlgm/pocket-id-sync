@@ -72,18 +72,19 @@ sealed class OidcClientsIdApi(PocketIdClient PocketId, string Id)
 
     public async Task<ApiResult<ClientApiAccessDto>> GetClientAccess(CancellationToken ct)
     {
-        var request = new RestRequest("/api-access/{id}").AddUrlSegment("id", Id);
-        var response = await PocketId.Api.ExecuteGetAsync<ClientApiAccessDto>(request, ct);
+        var request = new RestRequest("/admin/api-access/{id}/apis").AddUrlSegment("id", Id);
+        var response = await PocketId.Api.ExecuteGetAsync<ClientApiAccessDto[]>(request, ct);
         if (response.IsSuccessful)
         {
-            return response.Ok(response.Data);
+            // TODO: Check return value, is now an array
+            return response.Ok(response.Data is null || response.Data.Length == 0 ? null : response.Data[0]);
         }
         return response.Nok<ClientApiAccessDto>();
     }
 
     public async Task<ApiResult<ClientApiAccessDto>> UpdateClientAccess(ClientApiAccessUpdateDto body, CancellationToken ct)
     {
-        var request = new RestRequest("/api-access/{id}").AddUrlSegment("id", Id).AddBody(body);
+        var request = new RestRequest("/admin/apis/{id}/").AddUrlSegment("id", Id).AddBody(body);
         var response = await PocketId.Api.ExecutePutAsync<ClientApiAccessDto>(request, ct);
         if (response.IsSuccessful)
         {

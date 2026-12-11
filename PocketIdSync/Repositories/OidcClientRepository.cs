@@ -94,11 +94,13 @@ sealed class OidcClientRepository
             return groups;
         }
         // TODO: Check if api permissions in local and remote are changed
+#if TODO
         var permissions = await pocketId.OidcClients.Id(baseResponse.Data.Id!).UpdateClientAccess(oidcClient.ToClientApiAccessUpdateRequest(), ct);
         if (!permissions.IsSuccessful)
         {
             return permissions.NokAs<OidcClientCompleteDto, ClientApiAccessDto>();
         }
+#endif
         return baseResponse;
     }
 

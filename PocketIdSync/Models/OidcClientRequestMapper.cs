@@ -10,6 +10,7 @@ static partial class OidcClientRequestMapper
     [MapperIgnoreSource(nameof(OidcClientCompleteDto.UserDelegatedPermissions))]
     [MapperIgnoreSource(nameof(OidcClientCompleteDto.ClientPermissions))]
     [MapperIgnoreSource(nameof(OidcClientCompleteDto.PkceSupported))]
+    [MapperIgnoreSource(nameof(OidcClientCompleteDto.ClientType))]
     [MapperIgnoreTarget(nameof(OidcClientCreateDto.LogoUrl))]
     [MapperIgnoreTarget(nameof(OidcClientCreateDto.DarkLogoUrl))]
     private static partial OidcClientCreateDto MapForCreate(OidcClientCompleteDto data);
@@ -19,6 +20,7 @@ static partial class OidcClientRequestMapper
     [MapperIgnoreSource(nameof(OidcClientCompleteDto.UserDelegatedPermissions))]
     [MapperIgnoreSource(nameof(OidcClientCompleteDto.ClientPermissions))]
     [MapperIgnoreSource(nameof(OidcClientCompleteDto.PkceSupported))]
+    [MapperIgnoreSource(nameof(OidcClientCompleteDto.ClientType))]
     [MapperIgnoreTarget(nameof(OidcClientUpdateDto.LogoUrl))]
     [MapperIgnoreTarget(nameof(OidcClientUpdateDto.DarkLogoUrl))]
     private static partial OidcClientUpdateDto MapForUpdate(OidcClientCompleteDto data);

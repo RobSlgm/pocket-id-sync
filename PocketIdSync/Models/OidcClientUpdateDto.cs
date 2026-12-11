@@ -8,13 +8,17 @@ class OidcClientUpdateDto
     public required string Name { get; set; }
 
     /// <summary>
-    /// max=150
+    /// max=5000
     /// </summary>
-    public string? Description { get; set; }
+    public string? Notes { get; set; }
 
     public string[] CallbackURLs { get; set; } = [];
 
     public string[] LogoutCallbackURLs { get; set; } = [];
+
+    public string? BackchannelLogoutURL { get; set; }
+
+    public string? ClaimMappingPolicyId { get; set; }
 
     public bool IsPublic { get; set; }
 
@@ -27,6 +31,10 @@ class OidcClientUpdateDto
     public bool SkipConsent { get; set; }
 
     public OidcClientCredentialsDto? Credentials { get; set; }
+
+    public bool? DeviceCodeEnabled { get; set; }
+
+    public bool? Disabled { get; set; }
 
     public string? LaunchURL { get; set; }
 
@@ -50,4 +58,5 @@ class OidcClientUpdateDto
 
     public int? RefreshTokenDurationMinutes { get; set; }
 
+    public string? TokenSigningAlg { get; set; }
 }

@@ -22,28 +22,38 @@ sealed partial class OidcClientSpec
     [UnorderedEquality(System.StringComparison.OrdinalIgnoreCase)]
     public string[] LogoutCallbackURLs { get; set; } = [];
 
+    [CustomEquality(typeof(StringEmptyEqualityComparer))]
     public string? BackchannelLogoutURL { get; set; }
 
     public string? LaunchURL { get; set; }
 
     public bool? IsPublic { get; set; }
 
+    [CustomEquality(typeof(StringEmptyEqualityComparer))]
     public string? ClaimMappingPolicyId { get; set; }
 
+    [CustomEquality(typeof(BooleanDefaultEqualityComparer))]
     public bool? PkceEnabled { get; set; }
 
+    [CustomEquality(typeof(BooleanDefaultEqualityComparer))]
     public bool? PkceSupported { get; set; }
 
+    [CustomEquality(typeof(BooleanDefaultEqualityComparer))]
     public bool? RequiresReauthentication { get; set; }
 
+    [CustomEquality(typeof(BooleanDefaultEqualityComparer))]
     public bool? RequiresPushedAuthorizationRequests { get; set; }
 
+    [CustomEquality(typeof(StringEmptyEqualityComparer))]
     public string? TokenSigningAlg { get; set; }
 
+    [CustomEquality(typeof(BooleanDefaultEqualityComparer))]
     public bool? SkipConsent { get; set; }
 
+    [CustomEquality(typeof(BooleanDefaultEqualityComparer))]
     public bool? DeviceCodeEnabled { get; set; }
 
+    [CustomEquality(typeof(BooleanDefaultEqualityComparer))]
     public bool? Disabled { get; set; }
 
     public OidcClientCredentialsDto? Credentials { get; set; }

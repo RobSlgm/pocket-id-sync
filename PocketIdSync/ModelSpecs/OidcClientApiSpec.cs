@@ -13,6 +13,10 @@ sealed partial class OidcClientApiSpec
 
     [UnorderedEquality]
     public ApiPermissionInputDto[] Permissions { get; set; } = [];
+
+    public string? AccessTokenSigningAlg { get; set; }
+
+    public bool? AllowCimdClients { get; set; }
 }
 
 
@@ -21,6 +25,7 @@ sealed partial class ApiPermission
 {
     public required string Resource { get; set; }
     public required string Key { get; set; }
+    public string? Icon { get; set; }
 }
 
 

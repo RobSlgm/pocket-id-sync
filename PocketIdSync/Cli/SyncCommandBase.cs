@@ -21,6 +21,9 @@ abstract class SyncCommandBase : AuthorizationCommandBase
     [CliOption(Description = "Synchronization target", Name = "synchronize", Alias = "s", Required = false)]
     public SynchronizationTarget SynchronizationTarget { get; set; } = SynchronizationTarget.PocketID;
 
+    [CliOption(Description = "Show differences (implies dry run)", Alias = "diff")]
+    public bool ShowDifferences { get; set; }
+
     [CliOption(Description = "Verbose", Alias = "v")]
     public bool Verbose { get; set; }
 

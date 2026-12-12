@@ -11,6 +11,11 @@ partial class ApiPermissionInputDto
 
     [CustomEquality(typeof(StringEmptyEqualityComparer))]
     public string? Description { get; set; }
+
+    [CustomEquality(typeof(StringEmptyEqualityComparer))]
+    public string? Icon { get; set; }
+
+    public bool? AllowedForCimdClients { get; set; }
 }
 
 [Equatable]
@@ -20,8 +25,15 @@ sealed partial class ApiPermissionResponseDto
 
     [CustomEquality(typeof(StringEmptyEqualityComparer))]
     public string? Description { get; set; }
+
     public string? Key { get; set; }
+
     public string? Name { get; set; }
+
+    [CustomEquality(typeof(StringEmptyEqualityComparer))]
+    public string? Icon { get; set; }
+
+    public bool? AllowedForCimdClients { get; set; }
 }
 
 [Equatable]
@@ -49,4 +61,6 @@ sealed partial class ApiPermissionMinimalDto
     public required string Resource { get; set; }
     public required string Key { get; set; }
     public string? Id { get; set; }
+    [CustomEquality(typeof(StringEmptyEqualityComparer))]
+    public string? Icon { get; set; }
 }

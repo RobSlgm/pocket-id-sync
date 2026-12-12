@@ -6,6 +6,10 @@ namespace PocketIdSync.Models;
 [Equatable]
 sealed partial class ApiResponseDto
 {
+    public string? AccessTokenSigningAlg { get; set; }
+
+    public bool? AllowCimdClients { get; set; }
+
     [IgnoreEquality]
     public DateTimeOffset? CreatedAt { get; set; }
 
